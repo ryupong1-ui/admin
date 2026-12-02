@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>RyuXP Admin</title>
+<style>
+:root{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#172033;background:#f4f6fb;font-synthesis:none}
+*{box-sizing:border-box}body{margin:0}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:11px 15px;background:#172033;color:#fff;font-weight:650}button.secondary{background:#e9edf5;color:#172033}button.danger{background:#b42318}input,textarea,select{width:100%;padding:12px;border:1px solid #dce2ec;border-radius:10px;background:#fff;color:#172033}textarea{min-height:105px;resize:vertical}label{display:block;font-size:13px;font-weight:650;margin:12px 0 6px}.muted{color:#758096}.hidden{display:none!important}
+#login{min-height:100vh;display:grid;place-items:center;padding:20px}.login-card{background:white;border:1px solid #e6eaf1;border-radius:22px;padding:30px;width:min(420px,100%);box-shadow:0 20px 60px #17203312}.brand{font-size:23px;font-weight:800;letter-spacing:-.8px}.brand span{color:#6576ed}.login-card h1{font-size:20px;margin:28px 0 5px}.login-card button{width:100%;margin-top:18px}
+#app{min-height:100vh;display:grid;grid-template-columns:250px 1fr}.sidebar{background:#111827;color:white;padding:24px 16px;display:flex;flex-direction:column;gap:22px}.sidebar .brand{padding:0 10px}.nav{display:grid;gap:6px}.nav button{background:transparent;color:#c7cedb;text-align:left}.nav button.active,.nav button:hover{background:#273246;color:white}.side-bottom{margin-top:auto}.main{min-width:0;padding:28px clamp(16px,3vw,42px)}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:28px}.topbar h1{font-size:26px;margin:0}.stats{display:grid;grid-template-columns:repeat(5,minmax(120px,1fr));gap:12px}.stat,.panel{background:white;border:1px solid #e6eaf1;border-radius:16px;padding:18px}.stat strong{display:block;font-size:28px;margin-top:8px}.panel{margin-top:18px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:14px}.toolbar input{max-width:300px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:620px}th,td{text-align:left;padding:13px 10px;border-bottom:1px solid #edf0f5;font-size:13px}th{color:#758096;font-weight:650}.actions{display:flex;gap:6px}.actions button{padding:7px 10px;font-size:12px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.full{grid-column:1/-1}.notice{margin:12px 0;padding:11px 13px;border-radius:10px;background:#eef3ff;color:#2944a0;font-size:13px}.error{background:#fff0ef;color:#a1261d}.modal{position:fixed;inset:0;background:#10182888;display:grid;place-items:center;padding:18px;z-index:5}.modal-card{background:white;border-radius:18px;padding:22px;width:min(760px,100%);max-height:90vh;overflow:auto}.modal-head{display:flex;justify-content:space-between;align-items:center}.modal-head h2{margin:0}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+@media(max-width:850px){#app{grid-template-columns:1fr}.sidebar{padding:12px;gap:10px}.sidebar .brand{padding:5px}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap}.side-bottom{display:none}.main{padding:18px}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.stats{grid-template-columns:1fr 1fr}.stat{padding:14px}.topbar h1{font-size:21px}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}}
+</style>
+</head>
+<body>
+<section id="login">
+  <form class="login-card" id="loginForm">
+    <div class="brand">Ryu<span>XP</span> <small class="muted">ADMIN</small></div>
+    <h1>เข้าสู่ระบบผู้ดูแล</h1><p class="muted">จัดการเนื้อหาเว็บไซต์ RyuXP</p>
+    <label>อีเมลผู้ดูแล</label><input id="email" type="email" autocomplete="username" required>
+    <label>รหัสผ่าน</label><input id="password" type="password" autocomplete="current-password" required>
+    <div id="loginError" class="notice error hidden"></div>
+    <button type="submit">เข้าสู่ระบบ</button>
+  </form>
+</section>
+<section id="app" class="hidden">
+  <aside class="sidebar">
+    <div class="brand">Ryu<span>XP</span> <small>ADMIN</small></div>
+    <nav class="nav" id="nav">
+      <button class="active" data-page="dashboard">▦ ภาพรวม</button>
+      <button data-page="news">▤ ข่าวสาร</button><button data-page="projects">◇ ผลงาน</button>
+      <button data-page="downloads">⇩ ดาวน์โหลด</button><button data-page="products">▣ สินค้า</button>
+      <button data-page="messages">✉ ข้อความติดต่อ</button>
+    </nav>
+    <div class="side-bottom"><div class="muted" id="adminEmail" style="color:#aeb8ca;font-size:12px;margin:0 10px 12px"></div><button class="secondary" id="logoutBtn" style="width:100%">ออกจากระบบ</button></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><h1 id="pageTitle">ภาพรวม</h1><div class="muted">RyuXP Official Website</div></div><button class="secondary" id="topLogout">ออกจากระบบ</button></header>
+    <section id="dashboardPage">
+      <div class="stats" id="stats"></div>
+      <div class="panel"><h3>เริ่มต้นจัดการเว็บไซต์</h3><p class="muted">เลือกเมนูด้านซ้ายเพื่อเพิ่ม แก้ไข หรือลบข้อมูล ข้อมูลจะถูกบันทึกใน Cloudflare D1</p></div>
+    </section>
+    <section id="dataPage" class="hidden">
+      <div class="panel"><div class="toolbar"><input id="search" placeholder="ค้นหารายการ..."><button id="addBtn">+ เพิ่มรายการ</button></div><div id="tableArea" class="table-wrap"></div></div>
+    </section>
+    <div id="notice" class="notice hidden"></div>
+  </main>
+</section>
+<div id="modal" class="modal hidden"><form id="editForm" class="modal-card"><div class="modal-head"><h2 id="modalTitle">เพิ่มรายการ</h2><button type="button" class="secondary" id="closeModal">ปิด</button></div><div id="fields" class="form-grid"></div><div class="modal-actions"><button type="button" class="secondary" id="cancelBtn">ยกเลิก</button><button type="submit">บันทึกข้อมูล</button></div></form></div>
+<script>
+const API = "https://ryuxp-api.4kj65m2f2r.workers.dev/api";
+const config = {
+ news:{title:"ข่าวสาร",fields:[["slug","Slug"],["title_th","ชื่อข่าว (TH)"],["title_en","Title (EN)"],["title_zh","标题 (ZH)"],["body_th","เนื้อหา (TH)","textarea"],["body_en","Content (EN)","textarea"],["body_zh","内容 (ZH)","textarea"],["status","สถานะ","status"],["published_at","วันที่เผยแพร่"]]},
+ projects:{title:"ผลงาน",fields:[["title_th","ชื่อผลงาน (TH)"],["title_en","Title (EN)"],["title_zh","标题 (ZH)"],["description_th","รายละเอียด (TH)","textarea"],["description_en","Description (EN)","textarea"],["description_zh","描述 (ZH)","textarea"],["url","Project URL"],["status","สถานะ","status"]]},
+ downloads:{title:"ดาวน์โหลด",fields:[["title_th","ชื่อไฟล์ (TH)"],["title_en","Title (EN)"],["title_zh","标题 (ZH)"],["description_th","รายละเอียด (TH)","textarea"],["description_en","Description (EN)","textarea"],["description_zh","描述 (ZH)","textarea"],["file_url","File URL"],["version","Version"],["status","สถานะ","status"]]},
+ products:{title:"สินค้า",fields:[["name_th","ชื่อสินค้า (TH)"],["name_en","Name (EN)"],["name_zh","名称 (ZH)"],["description_th","รายละเอียด (TH)","textarea"],["description_en","Description (EN)","textarea"],["description_zh","描述 (ZH)","textarea"],["shopee_url","Shopee URL"],["image_url","Image URL"],["status","สถานะ","status"]]}
+};
+let current="dashboard", records=[], editingId=null;
+const $=s=>document.querySelector(s);
+async function api(path,opts={}) {
+ const res=await fetch(API+path,{credentials:"include",headers:{"Content-Type":"application/json",...(opts.headers||{})},...opts});
+ const data=await res.json().catch(()=>({}));
+ if(!res.ok) throw new Error(data.error||"เกิดข้อผิดพลาด");
+ return data;
+}
+function showNotice(msg,error=false){const n=$("#notice");n.textContent=msg;n.classList.remove("hidden","error");if(error)n.classList.add("error");setTimeout(()=>n.classList.add("hidden"),3500)}
+function enter(admin){$("#login").classList.add("hidden");$("#app").classList.remove("hidden");$("#adminEmail").textContent=admin.email;loadDashboard()}
+async function checkSession(){try{const r=await api("/auth/me");enter(r.admin)}catch{$("#login").classList.remove("hidden")}}
+$("#loginForm").addEventListener("submit",async e=>{e.preventDefault();$("#loginError").classList.add("hidden");try{const r=await api("/auth/login",{method:"POST",body:JSON.stringify({email:$("#email").value,password:$("#password").value})});enter(r.admin)}catch(err){$("#loginError").textContent=err.message;$("#loginError").classList.remove("hidden")}});
+async function logout(){try{await api("/auth/logout",{method:"POST"})}catch{}$("#app").classList.add("hidden");$("#login").classList.remove("hidden");$("#password").value=""}
+$("#logoutBtn").onclick=logout;$("#topLogout").onclick=logout;
+$("#nav").addEventListener("click",e=>{const b=e.target.closest("button[data-page]");if(b)openPage(b.dataset.page)});
+function openPage(page){current=page;$("#nav").querySelectorAll("button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));$("#pageTitle").textContent=page==="dashboard"?"ภาพรวม":page==="messages"?"ข้อความติดต่อ":config[page].title;$("#dashboardPage").classList.toggle("hidden",page!=="dashboard");$("#dataPage").classList.toggle("hidden",page==="dashboard");if(page!=="dashboard")loadRecords();else loadDashboard()}
+async function loadDashboard(){try{const r=await api("/dashboard");const labels={news:"ข่าวสาร",projects:"ผลงาน",downloads:"ดาวน์โหลด",products:"สินค้า",messages:"ข้อความ"};$("#stats").innerHTML=Object.entries(labels).map(([k,v])=>`<div class="stat"><span class="muted">${v}</span><strong>${r.counts[k]??0}</strong></div>`).join("")}catch(e){showNotice(e.message,true)}}
+async function loadRecords(){try{const r=await api("/"+current);records=r.data||[];renderTable()}catch(e){showNotice(e.message,true)}}
+function renderTable(){const isMsg=current==="messages";const q=$("#search").value.toLowerCase();const rows=records.filter(x=>JSON.stringify(x).toLowerCase().includes(q));const title=x=>x.title_th||x.name_th||x.subject||x.name||x.slug||"(ไม่มีชื่อ)";$("#tableArea").innerHTML=`<table><thead><tr><th>รายการ</th><th>สถานะ</th><th>วันที่</th><th>จัดการ</th></tr></thead><tbody>${rows.map(x=>`<tr><td><strong>${esc(title(x))}</strong><div class="muted">${esc(x.slug||x.email||"")}</div></td><td>${esc(x.status||"-")}</td><td>${esc(x.created_at||"-")}</td><td><div class="actions">${isMsg?`<button class="secondary" data-read="${x.id}">อ่านแล้ว</button>`:`<button class="secondary" data-edit="${x.id}">แก้ไข</button>`}<button class="danger" data-delete="${x.id}">ลบ</button></div></td></tr>`).join("")||'<tr><td colspan="4">ยังไม่มีข้อมูล</td></tr>'}</tbody></table>`}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("#search").addEventListener("input",renderTable);
+$("#addBtn").onclick=()=>openEditor(null);
+function openEditor(id){editingId=id;const cfg=config[current];const item=records.find(x=>x.id===id)||{};$("#modalTitle").textContent=id?"แก้ไขรายการ":"เพิ่ม"+cfg.title;$("#fields").innerHTML=cfg.fields.map(([key,label,type])=>{let control=type==="textarea"?`<textarea name="${key}">${esc(item[key]||"")}</textarea>`:type==="status"?`<select name="${key}"><option value="draft" ${item[key]==="draft"?"selected":""}>Draft</option><option value="published" ${(!item[key]||item[key]==="published")?"selected":""}>Published</option></select>`:`<input name="${key}" value="${esc(item[key]||"")}">`;return `<div class="${type==="textarea"?"full":""}"><label>${label}</label>${control}</div>`}).join("");$("#modal").classList.remove("hidden")}
+$("#closeModal").onclick=$("#cancelBtn").onclick=()=>$("#modal").classList.add("hidden");
+$("#editForm").addEventListener("submit",async e=>{e.preventDefault();const data=Object.fromEntries(new FormData(e.target).entries());try{await api("/"+current+(editingId?"/"+editingId:""),{method:editingId?"PATCH":"POST",body:JSON.stringify(data)});$("#modal").classList.add("hidden");showNotice("บันทึกข้อมูลแล้ว");loadRecords();loadDashboard()}catch(err){showNotice(err.message,true)}});
+$("#tableArea").addEventListener("click",async e=>{const edit=e.target.closest("[data-edit]"),del=e.target.closest("[data-delete]"),read=e.target.closest("[data-read]");try{if(edit)openEditor(edit.dataset.edit);if(del&&confirm("ยืนยันการลบรายการนี้?")){await api("/"+current+"/"+del.dataset.delete,{method:"DELETE"});showNotice("ลบข้อมูลแล้ว");loadRecords();loadDashboard()}if(read){await api("/messages/"+read.dataset.read,{method:"PATCH",body:JSON.stringify({status:"read"})});loadRecords()}}catch(err){showNotice(err.message,true)}});
+checkSession();
+</script>
+</body></html>
